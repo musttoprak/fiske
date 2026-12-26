@@ -28,7 +28,7 @@ final class ActionRunner {
         case .nextTrack: Keyboard.pressMediaKey(17)
         case .previousTrack: Keyboard.pressMediaKey(18)
         case .mute: Keyboard.pressMediaKey(7)
-        case .screenshot: openFirst(["/System/Applications/Utilities/Screenshot.app"])
+        case .screenshot: copyScreenArea()
         case .lockScreen: Keyboard.press(character: "q", [.maskCommand, .maskControl])
         case .keystroke:
             if let key = action.keystroke { Keyboard.press(key.keyCode, CGEventFlags(rawValue: key.modifiers)) }
@@ -75,6 +75,21 @@ final class ActionRunner {
     private func openFirst(_ paths: [String]) {
         guard let path = paths.first(where: FileManager.default.fileExists) else { NSSound.beep(); return }
         NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: path), configuration: .init())
+    }
+
+    /// Starts macOS's own "copy picture of selected area". The system takes the picture,
+    /// so Fiske needs no Screen Recording permission and nothing stays on screen.
+    private func copyScreenArea() {
+        switch SystemShortcut.copyScreenArea() {
+        case .key(let code, let flags):
+            Keyboard.press(code, flags)
+        case .disabled:
+            // The user turned the shortcut off; macOS will ask for Screen Recording here.
+            let process = Process()
+            process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+            process.arguments = ["-i", "-c"]
+            try? process.run()
+        }
     }
 
     private func runShortcut(_ name: String) {

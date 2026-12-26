@@ -47,7 +47,7 @@ extension ActionKind {
         case .nextTrack: return L("Next track", "Sonraki parça")
         case .previousTrack: return L("Previous track", "Önceki parça")
         case .mute: return L("Mute", "Sesi kapat")
-        case .screenshot: return L("Take a screenshot", "Ekran görüntüsü al")
+        case .screenshot: return L("Copy part of the screen", "Ekrandan seçip kopyala")
         case .lockScreen: return L("Lock screen", "Ekranı kilitle")
         case .keystroke: return L("Keyboard shortcut…", "Klavye kısayolu…")
         case .openApp: return L("Open app…", "Uygulama aç…")
